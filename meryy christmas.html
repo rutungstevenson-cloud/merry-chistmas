@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas 🎄</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  /* ===== ABSTRACT BACKGROUND ===== */
+  .abstract-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -3;
+  }
+
+  .abstract-bg img {
+    position: absolute;
+    width: 260px;
+    opacity: 0.4;
+    filter: blur(3px);
+    transform: rotate(var(--r));
+  }
+
+  /* ===== DARK OVERLAY ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(#0b1d3a, #1e3c72);
+    opacity: 0.75;
+    z-index: -2;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 10vh auto;
+    text-align: center;
+    padding: 40px 60px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    animation: glow 2s infinite alternate;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin: 20px 0 10px;
+  }
+
+  p {
+    font-size: 1.2em;
+    margin: 0;
+  }
+
+  /* ===== GALLERY ===== */
+  .photo-gallery {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+
+  .photo-gallery img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid rgba(255,255,255,0.6);
+    box-shadow: 0 0 15px rgba(255,255,255,0.4);
+  }
+
+  /* ===== SALJU ===== */
+  .snow {
+    position: absolute;
+    top: -10px;
+    color: white;
+    user-select: none;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh); }
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+    to { box-shadow: 0 0 40px rgba(255,255,255,0.7); }
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2.2em; }
+    .card { padding: 30px 25px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ABSTRACT PHOTO BACKGROUND -->
+<div class="abstract-bg">
+  <img src="foto/teman.jpeg" style="top:5%; left:10%; --r:-15deg;">
+  <img src="foto/sodar.jpeg" style="top:20%; left:60%; --r:10deg;">
+  <img src="foto/my sister.jpeg" style="top:55%; left:15%; --r:20deg;">
+  <img src="foto/my bhodar.jpeg" style="top:65%; left:55%; --r:-10deg;">
+  <img src="foto/lucu.jpeg" style="top:35%; left:35%; --r:5deg;">
+</div>
+
+<div class="overlay"></div>
+
+<!-- CARD -->
+<div class="card">
+  <div class="photo-gallery">
+    <img src="foto/love.jpeg">
+    <img src="foto/keluarga.jpeg">
+    <img src="foto/Happy.jpeg">
+  </div>
+
+  <h1>🎄 Merry Christmas 🎄</h1>
+  <p>Semoga damai, sukacita, dan cinta<br>menyertai Natalmu ✨</p>
+</div>
+
+<!-- SALJU -->
+<script>
+  function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.fontSize = Math.random() * 20 + 10 + "px";
+    snow.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(), 5000);
+  }
+  setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
